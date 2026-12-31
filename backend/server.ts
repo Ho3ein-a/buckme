@@ -1,8 +1,10 @@
 import express from 'express';
-import bp from 'body-parser';
 
 const app = express();
 
-app.listen(3000, ()=>{
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+
+app.listen(process.env.PORT, ()=>{
     console.log("Server is running on 3000")
 })
